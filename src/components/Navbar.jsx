@@ -1,16 +1,16 @@
-import { useNavigate } from "react-router-dom";
+import { NavLink, Link, useNavigate } from "react-router-dom";
 
 const Li = () => {
   return (
     <>
       <li>
-        <a>Home</a>
+        <NavLink to="/">Home</NavLink>
       </li>
       <li>
-        <a>Plants</a>
+        <NavLink to="/plants">Plants</NavLink>
       </li>
       <li>
-        <a>My Profile</a>
+        <NavLink to="/profile">My Profile</NavLink>
       </li>
     </>
   );
@@ -46,9 +46,12 @@ const Navbar = () => {
             <Li />
           </ul>
         </div>
-        <a className="btn btn-ghost normal-case text-2xl font-bold text-green-700">
+        <Link
+          to="/"
+          className="btn btn-ghost normal-case text-2xl font-bold text-green-700 hover:bg-white hover:text-green-700 hover:border-none hover:shadow-none transition-all duration-300"
+        >
           GreenNest
-        </a>
+        </Link>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1 text-green-900 font-medium">
