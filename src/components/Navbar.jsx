@@ -1,4 +1,5 @@
 import { NavLink, Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../hooks/useAuth";
 
 const Li = () => {
   return (
@@ -18,6 +19,7 @@ const Li = () => {
 
 const Navbar = () => {
   const navigate = useNavigate();
+  const { user, logout } = useAuth();
 
   return (
     <div className="navbar bg-green-50 text-green-900 shadow-md">
@@ -59,35 +61,44 @@ const Navbar = () => {
         </ul>
       </div>
       <div className="navbar-end gap-2">
-        <button
-          className="btn btn-outline btn-success px-4"
-          onClick={() => navigate("/login")}
-        >
-          Login
-        </button>
-        <button
-          className="btn btn-success px-4 text-white"
-          onClick={() => navigate("/register")}
-        >
-          Register
-        </button>
-        <details className="dropdown dropdown-end">
-          <summary className="btn btn-circle avatar bg-white border border-green-300 hover:border-green-600">
-            <img
-              className="rounded-full"
-              src="https://i.pravatar.cc/50"
-              alt="User Avatar"
-            />
-          </summary>
-          <ul className="menu dropdown-content mt-3 p-2 shadow bg-white rounded-xl w-52 text-green-900">
-            <li>
-              <a className="hover:bg-green-100">Display Name</a>
-            </li>
-            <li>
-              <a className="hover:bg-green-100">Logout</a>
-            </li>
-          </ul>
-        </details>
+        {!user ? (
+          <>
+            <button
+              className="btn btn-outline btn-success px-4"
+              onClick={() => navigate("/login")}
+            >
+              Login
+            </button>
+            <button
+              className="btn btn-success px-4 text-white"
+              onClick={() => navigate("/register")}
+            >
+              Register
+            </button>
+          </>
+        ) : (
+          <details className="dropdown dropdown-end">
+            <summary className="btn btn-circle avatar bg-white border border-green-300 hover:border-green-600">
+              <img
+                className="rounded-full"
+                src={user.photoURL || "https://i.pravatar.cc/50"}
+                alt="User Avatar"
+              />
+            </summary>
+            <ul className="menu dropdown-content mt-3 p-2 shadow bg-white rounded-xl w-52 text-green-900">
+              <li>
+                <a className="hover:bg-green-100 font-bold">
+                  {user.displayName}
+                </a>
+              </li>
+              <li>
+                <a className="hover:bg-green-100" onClick={logout}>
+                  Logout
+                </a>
+              </li>
+            </ul>
+          </details>
+        )}
       </div>
     </div>
   );

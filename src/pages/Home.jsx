@@ -15,7 +15,7 @@ const Home = () => {
   return (
     <div className="bg-[#FAFAFA] text-[#263238]">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#2979FF] to-[#8E24AA] text-white">
+      <section className="relative overflow-hidden bg-linear-to-br from-[#2979FF] to-[#8E24AA] text-white">
         {/* Background floating shapes */}
         <motion.div
           className="absolute top-0 left-0 w-72 h-72 bg-[#FAFAFA]/10 rounded-full -z-10 animate-spin-slow"
