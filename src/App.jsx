@@ -9,6 +9,7 @@ import Home from "./pages/Home";
 import Plants from "./pages/Plants";
 import Profile from "./pages/Profile";
 import { AuthProvider } from "./context/AuthContext";
+import PrivateRoute from "./routes/PrivateRoute";
 
 const Layout = () => {
   return (
@@ -26,10 +27,12 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="plants" element={<Plants />} />
+          <Route element={<PrivateRoute />}>
+            <Route path="plants" element={<Plants />} />
+            <Route path="profile" element={<Profile />} />
+          </Route>
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
-          <Route path="profile" element={<Profile />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
