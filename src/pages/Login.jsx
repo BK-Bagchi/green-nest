@@ -1,35 +1,32 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Mail, Lock, LogIn, Loader2, Chrome, EyeOff, Eye } from "lucide-react";
-import { toast } from "react-toastify";
-import axios from "axios";
 import loginWithGoogle from "../utils/loginWithGoogle";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { loginSchema } from "../validation/authentication";
+import { loginWithEmail } from "../hooks/useFirebaseAuth";
 
 const Login = () => {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({ email: "", password: "" });
-  const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleChange = (e) =>
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+  //prettier-ignore
+  const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm({
+      resolver: zodResolver(loginSchema),
+    });
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-
+  const onSubmit = async (data) => {
     try {
-      // Replace with your real API endpoint
-      const res = await axios.post("/api/auth/login", formData);
-      toast.success("Login successful!");
-      localStorage.setItem("token", res.data.token);
-
-      // Navigate to the desired route or home
-      navigate(res.data.redirect || "/");
-    } catch (err) {
-      toast.error(err.response?.data?.message || "Invalid credentials!");
-    } finally {
-      setLoading(false);
+      const res = await loginWithEmail(data.email, data.password);
+      const { displayName, email, photoURL } = res.user;
+      console.log(displayName, email, photoURL);
+      alert("Login successful!");
+      navigate("/");
+      reset();
+    } catch (error) {
+      console.error("Login failed:", error);
+      alert(error);
     }
   };
 
@@ -51,7 +48,7 @@ const Login = () => {
         <h2 className="text-3xl font-bold text-center text-[#26A69A] mb-6">
           Login to GreenNest
         </h2>
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Email
@@ -60,14 +57,16 @@ const Login = () => {
               <Mail className="text-gray-400 w-5 h-5" />
               <input
                 type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
+                {...register("email")}
                 placeholder="Enter your email"
                 className="w-full px-2 py-2 outline-none text-gray-700 bg-transparent"
-                required
               />
             </div>
+            {errors.email && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.email.message}
+              </p>
+            )}
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -77,12 +76,9 @@ const Login = () => {
               <Lock className="text-gray-400 w-5 h-5" />
               <input
                 type={showPassword ? "text" : "password"}
-                name="password"
-                value={formData.password}
-                onChange={handleChange}
+                {...register("password")}
                 placeholder="Enter your password"
                 className="w-full px-2 py-2 outline-none text-gray-700 bg-transparent"
-                required
               />
               <button
                 type="button"
@@ -96,6 +92,11 @@ const Login = () => {
                 )}
               </button>
             </div>
+            {errors.password && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.password.message}
+              </p>
+            )}
           </div>
           <div className="text-right">
             <Link
@@ -107,15 +108,14 @@ const Login = () => {
           </div>
           <button
             type="submit"
-            disabled={loading}
             className="w-full flex justify-center items-center gap-2 bg-[#26A69A] text-white py-2.5 rounded-lg hover:bg-[#1F8C82] transition-all font-semibold"
           >
-            {loading ? (
+            {isSubmitting ? (
               <Loader2 className="w-5 h-5 animate-spin" />
             ) : (
               <LogIn className="w-5 h-5" />
             )}
-            {loading ? "Logging in..." : "Login"}
+            {isSubmitting ? "Logging in..." : "Login"}
           </button>
         </form>
         <div className="my-6 flex items-center">
