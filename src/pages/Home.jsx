@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Star, Leaf, Sun, Droplet, Users } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const Home = () => {
+  const navigate = useNavigate();
   const [plants, setPlants] = useState([]);
 
   // Fetch plants from JSON
@@ -144,7 +146,13 @@ const Home = () => {
                     {plant.rating}
                   </span>
                 </div>
-                <button className="mt-4 w-full bg-[#2979FF] text-white py-2 rounded-lg hover:bg-[#1c5ed6] transition">
+                <button
+                  className="mt-4 w-full bg-[#2979FF] text-white py-2 rounded-lg hover:bg-[#1c5ed6] transition"
+                  onClick={() => {
+                    localStorage.setItem("plantId", plant.plantId);
+                    navigate("/plants");
+                  }}
+                >
                   View Details
                 </button>
               </div>

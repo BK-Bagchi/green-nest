@@ -39,3 +39,8 @@ export const loginSchema = z.object({
       "Password must contain at least one special character"
     ),
 });
+
+export const bookingSchema = z.object({
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Invalid email address"),
+});

@@ -1,34 +1,35 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Star } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { bookingSchema } from "../validation/authentication";
+import { useAuth } from "../hooks/useAuth";
 
 const Plants = () => {
-  const [formData, setFormData] = useState({ name: "", email: "" });
-  const [loading, setLoading] = useState(false);
-  const plant = {
-    plantId: 13,
-    plantName: "Philodendron Heartleaf",
-    category: "Vine",
-    price: 880,
-    rating: 4.7,
-    description:
-      "A fast-growing indoor climber with heart-shaped leaves and low care needs.",
-    image: "https://i.ibb.co/J2wWjJ4/philodendron-heartleaf.jpg",
-    availableStock: 26,
-    careLevel: "Easy",
-    providerName: "GreenNest Nursery",
-  };
+  const { user } = useAuth();
+  const plantId = Number(localStorage.getItem("plantId")) || 13;
+  const [plants, setPlants] = useState([]);
+  const plant = plants.find((p) => p.plantId === plantId) || {};
 
-  const handleChange = (e) =>
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+  //prettier-ignore
+  const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm({
+      resolver: zodResolver(bookingSchema),
+      defaultValues: {
+        name: user?.displayName || "",
+        email: user?.email || "",
+      },
+    });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
-    // Simulate API call
-    setTimeout(() => {
-      setFormData({ name: "", email: "" });
-      setLoading(false);
-    }, 1000);
+  useEffect(() => {
+    fetch("/data/plants.json")
+      .then((res) => res.json())
+      .then((data) => setPlants(data));
+  }, []);
+
+  const onSubmit = (data) => {
+    console.log(data);
+    alert("Booking successful!");
+    reset();
   };
 
   return (
@@ -42,7 +43,9 @@ const Plants = () => {
             className="w-full h-96 object-cover"
           />
           <div className="p-6">
-            <h2 className="text-3xl font-bold mb-2">{plant.plantName}</h2>
+            <h2 className="text-3xl font-bold mb-2 text-green-700">
+              {plant.plantName}
+            </h2>
             <p className="text-gray-600 mb-4">{plant.description}</p>
             <div className="flex items-center justify-between mb-2">
               <span className="font-bold text-[#26A69A] text-xl">
@@ -63,20 +66,23 @@ const Plants = () => {
           <h3 className="text-2xl font-semibold mb-6 text-[#2979FF]">
             Book a Consultation
           </h3>
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Name
               </label>
               <input
                 type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
+                {...register("name")}
                 placeholder="Enter your name"
-                required
-                className="w-full border border-gray-300 px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-[#2979FF]"
+                readOnly
+                className="w-full border border-gray-300 text-gray-600 px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-[#2979FF]"
               />
+              {errors.name && (
+                <p className="text-red-500 text-sm mt-1">
+                  {errors.name.message}
+                </p>
+              )}
             </div>
 
             <div>
@@ -85,21 +91,24 @@ const Plants = () => {
               </label>
               <input
                 type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
+                {...register("email")}
                 placeholder="Enter your email"
-                required
-                className="w-full border border-gray-300 px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-[#2979FF]"
+                readOnly
+                className="w-full border border-gray-300 text-gray-600 px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-[#2979FF]"
               />
+              {errors.email && (
+                <p className="text-red-500 text-sm mt-1">
+                  {errors.email.message}
+                </p>
+              )}
             </div>
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={isSubmitting}
               className="w-full bg-[#2979FF] text-white py-2.5 rounded-lg font-semibold hover:bg-[#1c5ed6] transition-all flex justify-center items-center gap-2"
             >
-              {loading ? "Booking..." : "Book Now"}
+              {isSubmitting ? "Booking..." : "Book Now"}
             </button>
           </form>
         </div>
