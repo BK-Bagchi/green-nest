@@ -46,14 +46,10 @@ const Login = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-[#26A69A] to-[#8E24AA] px-4">
       <div className="bg-[#FAFAFA] shadow-2xl rounded-2xl p-8 w-full max-w-md">
-        {/* Title */}
         <h2 className="text-3xl font-bold text-center text-[#26A69A] mb-6">
           Login to GreenNest
         </h2>
-
-        {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Email */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Email
@@ -71,8 +67,6 @@ const Login = () => {
               />
             </div>
           </div>
-
-          {/* Password */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Password
@@ -101,8 +95,6 @@ const Login = () => {
               </button>
             </div>
           </div>
-
-          {/* Forget Password */}
           <div className="text-right">
             <Link
               to="/forgot-password"
@@ -111,8 +103,6 @@ const Login = () => {
               Forgot Password?
             </Link>
           </div>
-
-          {/* Login Button */}
           <button
             type="submit"
             disabled={loading}
@@ -126,15 +116,11 @@ const Login = () => {
             {loading ? "Logging in..." : "Login"}
           </button>
         </form>
-
-        {/* Divider */}
         <div className="my-6 flex items-center">
           <hr className="flex-1 border-gray-300" />
           <span className="px-3 text-sm text-gray-500">or</span>
           <hr className="flex-1 border-gray-300" />
         </div>
-
-        {/* Google Login */}
         <button
           onClick={handleGoogleLogin}
           className="w-full flex justify-center items-center gap-2 border border-gray-300 py-2.5 rounded-lg hover:bg-gray-100 transition-all text-gray-700"
@@ -142,15 +128,13 @@ const Login = () => {
           <Chrome className="w-5 h-5 text-[#DB4437]" />
           Continue with Google
         </button>
-
-        {/* Signup Link */}
         <p className="text-center text-sm text-gray-700 mt-6">
           Don’t have an account?{" "}
           <Link
-            to="/signup"
+            to="/register"
             className="text-[#8E24AA] font-semibold hover:underline"
           >
-            Sign Up
+            Register Now
           </Link>
         </p>
       </div>

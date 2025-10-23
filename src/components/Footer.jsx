@@ -1,5 +1,5 @@
 import { Instagram, Facebook, MessageCircleHeart } from "lucide-react";
-// import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -17,22 +17,19 @@ const Footer = () => {
           <h3 className="text-lg font-medium mb-3">Quick Links</h3>
           <ul className="space-y-2 text-sm">
             <li>
-              {/* <Link to="/about" className="hover:text-lime-400 duration-200">
+              <Link to="/about" className="hover:text-lime-400 duration-200">
                 About
-              </Link> */}
-              <a href="">About</a>
+              </Link>
             </li>
             <li>
-              {/* <Link to="/contact" className="hover:text-lime-400 duration-200">
+              <Link to="/contact" className="hover:text-lime-400 duration-200">
                 Contact
-              </Link> */}
-              <a href="">Contact</a>
+              </Link>
             </li>
             <li>
-              {/* <Link to="/privacy" className="hover:text-lime-400 duration-200">
+              <Link to="/privacy" className="hover:text-lime-400 duration-200">
                 Privacy Policy
-              </Link> */}
-              <a href="">Privacy Policy</a>
+              </Link>
             </li>
           </ul>
         </div>

@@ -1,14 +1,6 @@
 import { useState } from "react";
-import {
-  Mail,
-  Lock,
-  User,
-  Image,
-  Chrome,
-  Eye,
-  EyeOff,
-  Loader2,
-} from "lucide-react";
+// prettier-ignore
+import { Mail, Lock, User, Image, Chrome, Eye, EyeOff, Loader2 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Register = () => {
@@ -58,14 +50,10 @@ const Register = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-[#26A69A] to-[#8E24AA] px-4">
       <div className="bg-[#FAFAFA] shadow-2xl rounded-2xl p-8 w-full max-w-md">
-        {/* Title */}
         <h2 className="text-3xl font-bold text-center text-[#26A69A] mb-6">
           Create Your GreenNest Account
         </h2>
-
-        {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Name */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Full Name
@@ -83,8 +71,6 @@ const Register = () => {
               />
             </div>
           </div>
-
-          {/* Email */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Email
@@ -102,8 +88,6 @@ const Register = () => {
               />
             </div>
           </div>
-
-          {/* Photo URL */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Photo URL
@@ -121,8 +105,6 @@ const Register = () => {
               />
             </div>
           </div>
-
-          {/* Password */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Password
@@ -151,8 +133,6 @@ const Register = () => {
               </button>
             </div>
           </div>
-
-          {/* Confirm Password */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Confirm Password
@@ -181,8 +161,6 @@ const Register = () => {
               </button>
             </div>
           </div>
-
-          {/* Register Button */}
           <button
             type="submit"
             disabled={loading}
@@ -196,15 +174,11 @@ const Register = () => {
             {loading ? "Registering..." : "Register"}
           </button>
         </form>
-
-        {/* Divider */}
         <div className="my-6 flex items-center">
           <hr className="flex-1 border-gray-300" />
           <span className="px-3 text-sm text-gray-500">or</span>
           <hr className="flex-1 border-gray-300" />
         </div>
-
-        {/* Google Signup */}
         <button
           onClick={handleGoogleSignup}
           className="w-full flex justify-center items-center gap-2 border border-gray-300 py-2.5 rounded-lg hover:bg-gray-100 transition-all text-gray-700"
@@ -212,15 +186,13 @@ const Register = () => {
           <Chrome className="w-5 h-5 text-[#DB4437]" />
           Continue with Google
         </button>
-
-        {/* Login Link */}
         <p className="text-center text-sm text-gray-700 mt-6">
           Already have an account?{" "}
           <Link
             to="/login"
             className="text-[#8E24AA] font-semibold hover:underline"
           >
-            Login
+            Login Here
           </Link>
         </p>
       </div>
