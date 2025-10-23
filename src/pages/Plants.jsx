@@ -3,10 +3,8 @@ import { Star } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { bookingSchema } from "../validation/authentication";
-import { useAuth } from "../hooks/useAuth";
 
 const Plants = () => {
-  const { user } = useAuth();
   const plantId = Number(localStorage.getItem("plantId")) || 13;
   const [plants, setPlants] = useState([]);
   const plant = plants.find((p) => p.plantId === plantId) || {};
@@ -14,10 +12,6 @@ const Plants = () => {
   //prettier-ignore
   const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm({
       resolver: zodResolver(bookingSchema),
-      defaultValues: {
-        name: user?.displayName || "",
-        email: user?.email || "",
-      },
     });
 
   useEffect(() => {
@@ -75,7 +69,6 @@ const Plants = () => {
                 type="text"
                 {...register("name")}
                 placeholder="Enter your name"
-                readOnly
                 className="w-full border border-gray-300 text-gray-600 px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-[#2979FF]"
               />
               {errors.name && (
@@ -93,7 +86,6 @@ const Plants = () => {
                 type="email"
                 {...register("email")}
                 placeholder="Enter your email"
-                readOnly
                 className="w-full border border-gray-300 text-gray-600 px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-[#2979FF]"
               />
               {errors.email && (
