@@ -1,4 +1,4 @@
-import React from "react";
+import { useNavigate } from "react-router-dom";
 
 const Li = () => {
   return (
@@ -17,6 +17,8 @@ const Li = () => {
 };
 
 const Navbar = () => {
+  const navigate = useNavigate();
+
   return (
     <div className="navbar bg-green-50 text-green-900 shadow-md">
       <div className="navbar-start">
@@ -54,8 +56,18 @@ const Navbar = () => {
         </ul>
       </div>
       <div className="navbar-end gap-2">
-        <button className="btn btn-outline btn-success px-4">Login</button>
-        <button className="btn btn-success px-4 text-white">Register</button>
+        <button
+          className="btn btn-outline btn-success px-4"
+          onClick={() => navigate("/login")}
+        >
+          Login
+        </button>
+        <button
+          className="btn btn-success px-4 text-white"
+          onClick={() => navigate("/register")}
+        >
+          Register
+        </button>
         <details className="dropdown dropdown-end">
           <summary className="btn btn-circle avatar bg-white border border-green-300 hover:border-green-600">
             <img

@@ -3,7 +3,7 @@ import { Instagram, Facebook, MessageCircleHeart } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="bg-green-900 text-green-100 py-10 px-6 mt-10">
+    <footer className="bg-green-900 text-green-100 py-10 px-6">
       <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6">
         <div>
           <h2 className="text-2xl font-semibold tracking-wide">
