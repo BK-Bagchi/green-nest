@@ -47,4 +47,11 @@ export const userUpdateProfile = async (data) => {
   }
 };
 
-export const forgotPassword = (email) => sendPasswordResetEmail(auth, email);
+export const forgotPassword = async (email) => {
+  try {
+    await sendPasswordResetEmail(auth, email);
+    return;
+  } catch (error) {
+    console.error("Error sending password reset email:", error);
+  }
+};

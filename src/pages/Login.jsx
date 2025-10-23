@@ -5,7 +5,7 @@ import loginWithGoogle from "../utils/loginWithGoogle";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema } from "../validation/authentication";
-import { loginWithEmail } from "../hooks/useFirebaseAuth";
+import { forgotPassword, loginWithEmail } from "../hooks/useFirebaseAuth";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -27,6 +27,16 @@ const Login = () => {
     } catch (error) {
       console.error("Login failed:", error);
       alert(error);
+    }
+  };
+
+  const handelForgotPassword = async () => {
+    try {
+      const email = prompt("Enter your email address:");
+      await forgotPassword(email);
+      alert("Password reset email sent successfully");
+    } catch (error) {
+      console.error("Error sending password reset email:", error);
     }
   };
 
@@ -99,12 +109,12 @@ const Login = () => {
             )}
           </div>
           <div className="text-right">
-            <Link
-              to="/forgot-password"
-              className="text-sm text-[#26A69A] hover:underline"
+            <a
+              className="text-sm text-[#26A69A] hover:underline cursor-pointer"
+              onClick={handelForgotPassword}
             >
               Forgot Password?
-            </Link>
+            </a>
           </div>
           <button
             type="submit"
