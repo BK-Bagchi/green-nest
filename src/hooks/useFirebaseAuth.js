@@ -30,4 +30,21 @@ export const registerWithEmail = async ({
   }
 };
 
+export const userUpdateProfile = async (data) => {
+  try {
+    await updateProfile(
+      auth.currentUser,
+      data.photoURL
+        ? { displayName: data.displayName, photoURL: data.photoURL }
+        : { displayName: data.displayName }
+    );
+
+    await auth.currentUser.reload();
+    return auth.currentUser;
+  } catch (error) {
+    console.error("Error updating profile:", error);
+    throw error;
+  }
+};
+
 export const forgotPassword = (email) => sendPasswordResetEmail(auth, email);
