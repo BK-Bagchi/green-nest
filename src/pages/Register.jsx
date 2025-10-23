@@ -3,44 +3,37 @@ import { useState } from "react";
 import { Mail, Lock, User, Image, Chrome, Eye, EyeOff, Loader2 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import loginWithGoogle from "../utils/loginWithGoogle";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { registerSchema } from "../validation/authentication";
+import { registerWithEmail } from "../hooks/useFirebaseAuth";
 
 const Register = () => {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    photo: "",
-    password: "",
-    confirmPassword: "",
-  });
-
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
-  const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match!");
-      return;
-    }
-
+  //prettier-ignore
+  const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm({
+    resolver: zodResolver(registerSchema),
+  });
+  const onSubmit = async (data) => {
     try {
-      setLoading(true);
-      // ✅ Your Firebase signup logic here
-      // await createUser(formData);
-      // navigate("/");
-      console.log("User registered:", formData);
-      alert("Registered successfully!");
+      const { displayName, email, password, photoUrl } = data;
+      const res = await registerWithEmail({
+        displayName,
+        email,
+        password,
+        photoUrl,
+      });
+
+      if (res) {
+        alert("Registration successful!");
+        navigate("/");
+      }
+      reset();
     } catch (error) {
-      alert("Registration failed. Try again.");
-      console.error("Registration failed:", error);
-    } finally {
-      setLoading(false);
+      console.error("Registration failed:", error.response);
     }
   };
 
@@ -62,7 +55,7 @@ const Register = () => {
         <h2 className="text-3xl font-bold text-center text-[#26A69A] mb-6">
           Create Your GreenNest Account
         </h2>
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Full Name
@@ -71,14 +64,14 @@ const Register = () => {
               <User className="text-gray-400 w-5 h-5" />
               <input
                 type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
+                {...register("displayName")}
                 placeholder="Enter your full name"
                 className="w-full px-2 py-2 outline-none text-gray-700 bg-transparent"
-                required
               />
             </div>
+            {errors.name && (
+              <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
+            )}
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -88,14 +81,16 @@ const Register = () => {
               <Mail className="text-gray-400 w-5 h-5" />
               <input
                 type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
+                {...register("email")}
                 placeholder="Enter your email"
                 className="w-full px-2 py-2 outline-none text-gray-700 bg-transparent"
-                required
               />
             </div>
+            {errors.email && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.email.message}
+              </p>
+            )}
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -105,14 +100,16 @@ const Register = () => {
               <Image className="text-gray-400 w-5 h-5" />
               <input
                 type="url"
-                name="photo"
-                value={formData.photo}
-                onChange={handleChange}
+                {...register("photoUrl")}
                 placeholder="Enter photo URL"
                 className="w-full px-2 py-2 outline-none text-gray-700 bg-transparent"
-                required
               />
             </div>
+            {errors.photoUrl && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.photoUrl.message}
+              </p>
+            )}
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -122,12 +119,9 @@ const Register = () => {
               <Lock className="text-gray-400 w-5 h-5" />
               <input
                 type={showPassword ? "text" : "password"}
-                name="password"
-                value={formData.password}
-                onChange={handleChange}
+                {...register("password")}
                 placeholder="Enter your password"
                 className="w-full px-2 py-2 outline-none text-gray-700 bg-transparent"
-                required
               />
               <button
                 type="button"
@@ -141,6 +135,11 @@ const Register = () => {
                 )}
               </button>
             </div>
+            {errors.password && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.password.message}
+              </p>
+            )}
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -150,12 +149,9 @@ const Register = () => {
               <Lock className="text-gray-400 w-5 h-5" />
               <input
                 type={showConfirm ? "text" : "password"}
-                name="confirmPassword"
-                value={formData.confirmPassword}
-                onChange={handleChange}
+                {...register("confirmPassword")}
                 placeholder="Confirm your password"
                 className="w-full px-2 py-2 outline-none text-gray-700 bg-transparent"
-                required
               />
               <button
                 type="button"
@@ -169,18 +165,23 @@ const Register = () => {
                 )}
               </button>
             </div>
+            {errors.confirmPassword && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.confirmPassword.message}
+              </p>
+            )}
           </div>
           <button
             type="submit"
-            disabled={loading}
+            disabled={isSubmitting}
             className="w-full flex justify-center items-center gap-2 bg-[#26A69A] text-white py-2.5 rounded-lg hover:bg-[#1F8C82] transition-all font-semibold"
           >
-            {loading ? (
+            {isSubmitting ? (
               <Loader2 className="w-5 h-5 animate-spin" />
             ) : (
               <Lock className="w-5 h-5" />
             )}
-            {loading ? "Registering..." : "Register"}
+            {isSubmitting ? "Registering..." : "Register"}
           </button>
         </form>
         <div className="my-6 flex items-center">
