@@ -10,24 +10,24 @@ const GreenExperts = () => {
       <div className="grid md:grid-cols-4 gap-8 text-center">
         {[
           {
-            name: "Ayesha Rahman",
+            name: "Sakib Rahman",
             role: "Indoor Plant Specialist",
-            img: "https://i.ibb.co/Mf9JrjV/expert1.jpg",
+            img: "https://cdn.mos.cms.futurecdn.net/nkEtqxsrPnnaDDR5EB6MMk.jpg",
           },
           {
-            name: "Tanmoy Dutta",
+            name: "Tanni Dutta",
             role: "Soil & Nutrition Expert",
-            img: "https://i.ibb.co/VYyD8Gf/expert2.jpg",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7AstXLdyx4CdxLswXor1pCuQF1S0V9_hqi3rhUTgRe1u3mRSPMnCCTnfkpjJ6jvovY9E&usqp=CAU",
           },
           {
             name: "Lamia Akter",
             role: "Plant Decor Designer",
-            img: "https://i.ibb.co/dfCWV8J/expert3.jpg",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRs3oo_r40qQOxgB3N39pdEUcJW7Jjw118cPw&s",
           },
           {
             name: "Sohail Hasan",
             role: "Watering & Care Consultant",
-            img: "https://i.ibb.co/YtQdv2P/expert4.jpg",
+            img: "https://thumbs.dreamstime.com/b/businessman-watering-plant-shape-arrow-concept-growing-company-economy-grows-like-99332324.jpg",
           },
         ].map((expert, index) => (
           <motion.div
