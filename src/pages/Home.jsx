@@ -6,13 +6,14 @@ import { useNavigate } from "react-router-dom";
 const Home = () => {
   const navigate = useNavigate();
   const [plants, setPlants] = useState([]);
+  const [plantCount, setPlantCount] = useState(6);
 
   // Fetch plants from JSON
   useEffect(() => {
     fetch("/data/plants.json")
       .then((res) => res.json())
-      .then((data) => setPlants(data.slice(0, 8))); // show top 6
-  }, []);
+      .then((data) => setPlants(data.slice(0, plantCount))); // show top 6
+  }, [plantCount]);
 
   return (
     <div className="bg-[#FAFAFA] text-[#263238]">
@@ -117,12 +118,12 @@ const Home = () => {
       </section>
 
       {/* Top Rated Indoor Plants */}
-      <section className="container mx-auto px-6 py-16">
+      <section className="container flex flex-col mx-auto px-6 py-16">
         <h2 className="text-3xl font-bold text-center mb-10 text-[#2979FF]">
           🌱 Top Rated Indoor Plants
         </h2>
 
-        <div className="grid md:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {plants.map((plant) => (
             <motion.div
               key={plant.plantId}
@@ -159,6 +160,12 @@ const Home = () => {
             </motion.div>
           ))}
         </div>
+        <button
+          className="w-[200px] mt-8 self-center py-2.5 px-6 rounded-full bg-white text-gray-700 font-semibold shadow-md  hover:bg-[#E3F2FD] hover:text-[#2979FF] hover:shadow-lg transition-all duration-300 ease-in-out"
+          onClick={() => setPlantCount(12)}
+        >
+          View All
+        </button>
       </section>
 
       {/* Plant Care Tips Section */}
