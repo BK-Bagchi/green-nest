@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { Mail, Lock, LogIn, Loader2, Chrome, EyeOff, Eye } from "lucide-react";
 import { toast } from "react-toastify";
 import axios from "axios";
+import loginWithGoogle from "../utils/loginWithGoogle";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -34,12 +35,13 @@ const Login = () => {
 
   const handleGoogleLogin = async () => {
     try {
-      // Simulated Google auth success (replace with your real logic)
-      toast.success("Logged in with Google!");
+      const res = await loginWithGoogle();
+      const { displayName, email, photoURL } = res;
+      console.log(displayName, email, photoURL);
+      alert("Google login successful!");
       navigate("/");
     } catch (error) {
-      toast.error("Google authentication failed!");
-      console.error("Google authentication failed:", error);
+      console.error("Google login failed:", error);
     }
   };
 

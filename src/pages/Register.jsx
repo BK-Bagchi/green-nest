@@ -1,9 +1,11 @@
 import { useState } from "react";
 // prettier-ignore
 import { Mail, Lock, User, Image, Chrome, Eye, EyeOff, Loader2 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import loginWithGoogle from "../utils/loginWithGoogle";
 
 const Register = () => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -43,8 +45,15 @@ const Register = () => {
   };
 
   const handleGoogleSignup = async () => {
-    // ✅ Google signup logic here
-    console.log("Google signup clicked");
+    try {
+      const res = await loginWithGoogle();
+      const { displayName, email, photoURL } = res;
+      console.log(displayName, email, photoURL);
+      alert("Google login successful!");
+      navigate("/");
+    } catch (error) {
+      console.error("Google login failed:", error);
+    }
   };
 
   return (
