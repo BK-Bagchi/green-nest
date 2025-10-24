@@ -1,105 +1,123 @@
-import { motion } from "framer-motion";
-import { Leaf } from "lucide-react";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const slides = [
+  {
+    title: "Bring Nature Closer to Your Home",
+    desc: "Transform your space with lush indoor plants and feel the calmness of nature every day.",
+    img: "https://www.genus.gs/cdn/shop/articles/Maddie_Bailey.jpg?v=1709315893",
+    btn: "Shop Now",
+  },
+  {
+    title: "Purify Your Indoor Air Naturally",
+    desc: "Discover air-purifying plants that breathe freshness into your home.",
+    img: "https://images.squarespace-cdn.com/content/v1/55d143f0e4b0d49a516f32a9/1548365432911-JRWQ2EQSXYXZ1RN7LWUT/crew-install-goofy-web.jpg",
+    btn: "Explore Plants",
+  },
+  {
+    title: "Decorate with Style & Greenery",
+    desc: "Add a touch of elegance and life to your home decor with our curated plant collection.",
+    img: "https://images.stockcake.com/public/f/c/4/fc4054fb-7d00-4e77-ae0b-be571edc08d3_large/woman-watering-plants-stockcake.jpg",
+    btn: "Get Started",
+  },
+];
 
 const Hero = () => {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % slides.length);
+    }, 7000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const nextSlide = () => setIndex((prev) => (prev + 1) % slides.length);
+  const prevSlide = () =>
+    setIndex((prev) => (prev - 1 + slides.length) % slides.length);
+
   return (
-    <section className="relative overflow-hidden bg-linear-to-br from-[#2979FF] to-[#8E24AA] text-white">
-      {/* Background floating shapes */}
-      <motion.div
-        className="absolute top-0 left-0 w-72 h-72 bg-[#FAFAFA]/10 rounded-full -z-10 animate-spin-slow"
-        animate={{ rotate: [0, 360] }}
-        transition={{ repeat: Infinity, duration: 120, ease: "linear" }}
-      />
-      <motion.div
-        className="absolute bottom-0 right-0 w-96 h-96 bg-[#FAFAFA]/5 rounded-full -z-10"
-        animate={{ y: [0, -20, 0], x: [0, 15, -15, 0] }}
-        transition={{ repeat: Infinity, duration: 12 }}
-      />
-
-      <div className="container mx-auto px-6 py-32 text-center relative z-10">
-        {/* Main Heading */}
-        <motion.h1
-          initial={{ opacity: 0, y: -40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-          className="text-4xl md:text-6xl font-extrabold mb-6 drop-shadow-lg"
-        >
-          Bring Nature Closer to Your Home
-        </motion.h1>
-
-        {/* Sliding slogans */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="text-lg md:text-xl mb-10 space-y-2"
-        >
-          <motion.p
-            animate={{ y: [0, -10, 0], opacity: [1, 0.7, 1] }}
-            transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+    <section className="relative bg-linear-to-br from-[#2979FF] to-[#8E24AA] text-white overflow-hidden">
+      <div className="container mx-auto px-6 py-24 flex flex-col md:flex-row items-center justify-between min-h-[70vh]">
+        {/* Carousel Content */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, x: -100 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 100 }}
+            transition={{ duration: 0.8 }}
+            className="flex flex-col md:flex-row items-center w-full gap-10"
           >
-            Grow your green sanctuary 🌱
-          </motion.p>
-          <motion.p
-            animate={{ y: [0, -10, 0], opacity: [1, 0.7, 1] }}
-            transition={{
-              repeat: Infinity,
-              duration: 4,
-              delay: 2,
-              ease: "easeInOut",
-            }}
-          >
-            Purify your indoor air naturally 🍃
-          </motion.p>
-          <motion.p
-            animate={{ y: [0, -10, 0], opacity: [1, 0.7, 1] }}
-            transition={{
-              repeat: Infinity,
-              duration: 4,
-              delay: 4,
-              ease: "easeInOut",
-            }}
-          >
-            Decorate with style & greenery 🏡
-          </motion.p>
-        </motion.div>
+            {/* Left: Text Section */}
+            <div className="md:w-1/2 text-center md:text-left space-y-6">
+              <h1 className="text-4xl md:text-6xl font-extrabold leading-tight drop-shadow-lg">
+                {slides[index].title}
+              </h1>
+              <p className="text-lg md:text-xl opacity-90">
+                {slides[index].desc}
+              </p>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-white text-[#2979FF] px-8 py-3 rounded-full font-bold shadow-lg hover:bg-[#F5F5F5] transition-all"
+                onClick={() =>
+                  window.scrollTo({
+                    top: window.innerHeight * 0.8,
+                    behavior: "smooth",
+                  })
+                }
+              >
+                {slides[index].btn}
+              </motion.button>
+            </div>
 
-        {/* CTA Button */}
-        <motion.button
-          whileHover={{
-            scale: 1.1,
-            boxShadow: "0 0 25px rgba(255,255,255,0.5)",
-          }}
-          whileTap={{ scale: 0.95 }}
-          className="bg-white text-[#2979FF] px-8 py-3 rounded-full font-bold shadow-lg hover:bg-[#F5F5F5] transition-all"
-        >
-          Explore Now
-        </motion.button>
+            {/* Right: Image Section */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.8 }}
+              className="md:w-1/2 flex justify-center"
+            >
+              <img
+                src={slides[index].img}
+                alt="Plant"
+                className="w-full md:w-[80%] h-[350px] drop-shadow-2xl rounded-2xl"
+              />
+            </motion.div>
+          </motion.div>
+        </AnimatePresence>
       </div>
 
-      {/* Floating leaves */}
-      <motion.div
-        className="absolute -bottom-12 right-10 opacity-30"
-        animate={{
-          y: [0, -30, 0],
-          rotate: [0, 15, -15, 0],
-          x: [0, 10, -10, 0],
-        }}
-        transition={{ repeat: Infinity, duration: 8 }}
-      >
-        <Leaf size={120} />
-      </motion.div>
-      <motion.div
-        className="absolute top-10 left-10 opacity-20"
-        animate={{
-          y: [0, 20, 0],
-          rotate: [0, -10, 10, 0],
-          x: [0, -15, 15, 0],
-        }}
-        transition={{ repeat: Infinity, duration: 10 }}
-      >
-        <Leaf size={80} />
-      </motion.div>
+      {/* Navigation Buttons */}
+      <div className="absolute inset-x-0 bottom-16 flex justify-around gap-6">
+        <button
+          onClick={prevSlide}
+          className="bg-white/20 hover:bg-white/30 p-3 rounded-full backdrop-blur-md"
+        >
+          ‹
+        </button>
+        <button
+          onClick={nextSlide}
+          className="bg-white/20 hover:bg-white/30 p-3 rounded-full backdrop-blur-md"
+        >
+          ›
+        </button>
+      </div>
+
+      {/* Dots Indicator */}
+      <div className="absolute bottom-6 w-full flex justify-center gap-2">
+        {slides.map((_, i) => (
+          <div
+            key={i}
+            onClick={() => setIndex(i)}
+            className={`w-3 h-3 rounded-full cursor-pointer transition-all ${
+              i === index ? "bg-white scale-125" : "bg-white/40"
+            }`}
+          />
+        ))}
+      </div>
     </section>
   );
 };
