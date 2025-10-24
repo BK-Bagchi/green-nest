@@ -5,13 +5,19 @@ const Li = () => {
   return (
     <>
       <li>
-        <NavLink to="/">Home</NavLink>
+        <NavLink to="/" className="bg-transparent! hover:bg-green-50">
+          Home
+        </NavLink>
       </li>
       <li>
-        <NavLink to="/plants">Plants</NavLink>
+        <NavLink to="/plants" className="bg-transparent! hover:bg-green-50">
+          Plants
+        </NavLink>
       </li>
       <li>
-        <NavLink to="/profile">My Profile</NavLink>
+        <NavLink to="/profile" className="bg-transparent! hover:bg-green-50">
+          My Profile
+        </NavLink>
       </li>
     </>
   );
@@ -22,7 +28,7 @@ const Navbar = () => {
   const { user, logout } = useAuth();
 
   return (
-    <div className="navbar bg-green-50 text-green-900 shadow-md">
+    <div className="navbar bg-green-50 text-green-900 shadow-lg  bg-linear-to-br from-[#FAFAFA] to-[#FFFFFF]">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">

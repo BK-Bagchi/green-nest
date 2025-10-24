@@ -27,7 +27,7 @@ const Plants = () => {
   };
 
   return (
-    <div className="container mx-auto px-6 py-16">
+    <div className="container mx-auto px-6 py-16 bg-linear-to-br from-[#C8E6C9] via-[#81C784] to-[#A5D6A7]">
       <div className="grid md:grid-cols-2 gap-12">
         {/* Plant Info */}
         <div className="bg-white shadow-lg rounded-2xl overflow-hidden">

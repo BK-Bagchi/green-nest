@@ -33,8 +33,8 @@ const Profile = () => {
   };
 
   return (
-    <div className="container mx-auto px-6 py-16">
-      <h2 className="text-3xl font-bold mb-8 text-[#2979FF] text-center">
+    <div className="container mx-auto px-6 py-16 bg-linear-to-br from-[#C8E6C9] via-[#81C784] to-[#A5D6A7] min-h-[70vh]">
+      <h2 className="text-3xl font-bold mb-8 text-green-700 text-center">
         My Profile
       </h2>
 
