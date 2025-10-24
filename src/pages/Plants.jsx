@@ -27,7 +27,7 @@ const Plants = () => {
   };
 
   return (
-    <div className="container mx-auto px-6 py-16 bg-linear-to-br from-[#C8E6C9] via-[#81C784] to-[#A5D6A7]">
+    <div className="container w-full mx-auto px-6 py-16 bg-linear-to-br font-sub">
       <div className="grid md:grid-cols-2 gap-12">
         {/* Plant Info */}
         <div className="bg-white shadow-lg rounded-2xl overflow-hidden">
@@ -37,10 +37,10 @@ const Plants = () => {
             className="w-full h-96 object-cover"
           />
           <div className="p-6">
-            <h2 className="text-3xl font-bold mb-2 text-green-700">
+            <h2 className="text-3xl font-bold mb-2 text-green-700 font-main">
               {plant.plantName}
             </h2>
-            <p className="text-gray-600 mb-4">{plant.description}</p>
+            <p className="text-gray-600 mb-4 font-sec">{plant.description}</p>
             <div className="flex items-center justify-between mb-2">
               <span className="font-bold text-[#26A69A] text-xl">
                 ৳{plant.price}
@@ -57,10 +57,13 @@ const Plants = () => {
 
         {/* Book Consultation Form */}
         <div className="bg-white shadow-lg rounded-2xl p-8">
-          <h3 className="text-2xl font-semibold mb-6 text-[#2979FF]">
+          <h3 className="text-2xl font-semibold mb-6 text-[#2979FF] font-main">
             Book a Consultation
           </h3>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="space-y-5 font-sec"
+          >
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Name

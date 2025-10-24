@@ -28,7 +28,7 @@ const Navbar = () => {
   const { user, logout } = useAuth();
 
   return (
-    <div className="navbar bg-green-50 text-green-900 shadow-lg  bg-linear-to-br from-[#FAFAFA] to-[#FFFFFF]">
+    <div className="navbar bg-green-50 text-green-900 shadow-lg  bg-linear-to-br from-[#FAFAFA] to-[#FFFFFF] font-sub">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -56,9 +56,9 @@ const Navbar = () => {
         </div>
         <Link
           to="/"
-          className="btn btn-ghost normal-case text-2xl font-bold text-green-700 hover:bg-white hover:text-green-700 hover:border-none hover:shadow-none transition-all duration-300"
+          className="btn btn-ghost normal-case text-2xl font-main font-bold text-green-700 hover:bg-white hover:text-green-700 hover:border-none hover:shadow-none transition-all duration-300"
         >
-          GreenNest
+          Green<span className="text-lime-400">Nest</span>
         </Link>
       </div>
       <div className="navbar-center hidden lg:flex">

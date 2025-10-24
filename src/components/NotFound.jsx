@@ -3,7 +3,7 @@ import { AlertTriangle } from "lucide-react";
 
 const NotFound = () => {
   return (
-    <section className="flex flex-col items-center justify-center min-h-[80vh] bg-linear-to-br from-[#26A69A] to-[#8E24AA] text-white text-center px-4">
+    <section className="flex flex-col items-center justify-center min-h-[80vh] bg-linear-to-br from-[#26A69A] to-[#8E24AA] text-white text-center px-4 font-sub">
       <div className="flex flex-col items-center">
         <AlertTriangle className="w-20 h-20 text-yellow-300 mb-6 animate-bounce" />
         <h1 className="text-7xl font-extrabold mb-2">404</h1>

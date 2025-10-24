@@ -28,16 +28,16 @@ const TopRatedPlants = () => {
   };
 
   return (
-    <section className="container flex flex-col mx-auto px-6 py-20 overflow-hidden">
+    <section className="container flex flex-col mx-auto px-6 py-20 overflow-hidden font-sub">
       {/* Section Title */}
       <motion.h2
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, type: "spring" }}
         viewport={{ once: true }}
-        className="text-3xl font-bold text-center mb-12 text-[#2979FF]"
+        className="text-3xl font-bold text-center mb-12 text-[#2979FF] font-main"
       >
-        🌱 Top Rated Indoor Plants
+        Top Rated Indoor Plants
       </motion.h2>
 
       {/* Plant Cards */}
@@ -66,10 +66,10 @@ const TopRatedPlants = () => {
               transition={{ duration: 0.4 }}
             />
             <div className="p-5">
-              <h3 className="text-xl font-semibold text-gray-800">
+              <h3 className="text-xl font-semibold text-gray-800 font-main">
                 {plant.plantName}
               </h3>
-              <p className="text-gray-500 mb-3">{plant.category}</p>
+              <p className="text-gray-500 mb-3 font-sec">{plant.category}</p>
 
               <div className="flex items-center justify-between mb-3">
                 <span className="font-bold text-[#26A69A] text-lg">

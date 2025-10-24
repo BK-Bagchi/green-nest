@@ -33,8 +33,8 @@ const Profile = () => {
   };
 
   return (
-    <div className="container mx-auto px-6 py-16 bg-linear-to-br from-[#C8E6C9] via-[#81C784] to-[#A5D6A7] min-h-[70vh]">
-      <h2 className="text-3xl font-bold mb-8 text-green-700 text-center">
+    <div className="container mx-auto px-6 py-16 bg-linear-to-br min-h-[70vh] font-sub">
+      <h2 className="text-3xl font-bold mb-8 text-green-700 text-center font-main">
         My Profile
       </h2>
 
@@ -51,7 +51,9 @@ const Profile = () => {
           <h3 className="text-xl font-semibold text-gray-800">
             {user?.displayName || "Anonymous User"}
           </h3>
-          <p className="text-gray-600">{user?.email || "Anonymous Email"}</p>
+          <p className="text-gray-600 font-sec">
+            {user?.email || "Anonymous Email"}
+          </p>
         </div>
 
         {/* Update Button */}
@@ -74,11 +76,14 @@ const Profile = () => {
               <X size={22} />
             </button>
 
-            <h3 className="text-2xl font-semibold text-[#2979FF] mb-6 text-center">
+            <h3 className="text-2xl font-semibold text-[#2979FF] mb-6 text-center font-main">
               Edit Profile
             </h3>
 
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              className="space-y-5 font-sec"
+            >
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Display Name

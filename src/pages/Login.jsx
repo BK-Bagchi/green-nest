@@ -53,12 +53,13 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-[#26A69A] to-[#8E24AA] px-4">
+    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-[#26A69A] to-[#8E24AA] px-4 font-sub">
       <div className="bg-[#FAFAFA] shadow-2xl rounded-2xl p-8 w-full max-w-md">
-        <h2 className="text-3xl font-bold text-center text-[#26A69A] mb-6">
-          Login to GreenNest
+        <h2 className="text-3xl font-bold text-center text-[#26A69A] mb-6 font-main">
+          Login to <span className="text-green-700">Green</span>
+          <span className="text-lime-400">Nest</span>
         </h2>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 font-sec">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Email

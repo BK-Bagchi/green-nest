@@ -37,7 +37,7 @@ const Hero = () => {
     setIndex((prev) => (prev - 1 + slides.length) % slides.length);
 
   return (
-    <section className="relative bg-linear-to-br from-[#2979FF] to-[#8E24AA] text-white overflow-hidden">
+    <section className="relative bg-linear-to-br from-[#2979FF] to-[#8E24AA] text-white overflow-hidden font-sub">
       <div className="container mx-auto px-6 py-24 flex flex-col md:flex-row items-center justify-between min-h-[70vh]">
         {/* Carousel Content */}
         <AnimatePresence mode="wait">
@@ -51,10 +51,10 @@ const Hero = () => {
           >
             {/* Left: Text Section */}
             <div className="md:w-1/2 text-center md:text-left space-y-6">
-              <h1 className="text-4xl md:text-6xl font-extrabold leading-tight drop-shadow-lg">
+              <h1 className="text-4xl md:text-6xl font-extrabold leading-tight drop-shadow-lg font-main">
                 {slides[index].title}
               </h1>
-              <p className="text-lg md:text-xl opacity-90">
+              <p className="text-lg md:text-xl opacity-90 font-sec">
                 {slides[index].desc}
               </p>
               <motion.button

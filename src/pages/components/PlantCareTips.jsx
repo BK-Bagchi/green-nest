@@ -34,15 +34,15 @@ const cardVariants = {
 
 const PlantCareTips = () => {
   return (
-    <section className="bg-[#E3F2FD] py-20 overflow-hidden">
+    <section className="bg-[#E3F2FD] py-20 overflow-hidden font-sub">
       <motion.h2
         initial={{ opacity: 0, y: -30 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, type: "spring" }}
         viewport={{ once: true }}
-        className="text-3xl font-bold text-center mb-12 text-[#2979FF]"
+        className="text-3xl font-bold text-center mb-12 text-[#2979FF] font-main"
       >
-        🌤️ Plant Care Tips
+        Plant Care Tips
       </motion.h2>
 
       <div className="container mx-auto grid md:grid-cols-3 gap-8 px-6">
@@ -66,7 +66,7 @@ const PlantCareTips = () => {
             <h4 className="font-semibold mt-4 text-lg text-gray-800">
               {tip.title}
             </h4>
-            <p className="text-gray-600 mt-2">{tip.text}</p>
+            <p className="text-gray-600 mt-2 font-sec">{tip.text}</p>
           </motion.div>
         ))}
       </div>

@@ -4,7 +4,7 @@ import { Star, Leaf } from "lucide-react";
 
 const PlantOfTheWeek = () => {
   return (
-    <section className="relative bg-linear-to-br from-[#E3F2FD] via-white to-[#F3E5F5] py-20 overflow-hidden">
+    <section className="relative bg-linear-to-br from-[#E3F2FD] via-white to-[#F3E5F5] py-20 overflow-hidden font-sub">
       {/* Floating background shapes */}
       <motion.div
         className="absolute top-10 left-10 w-32 h-32 bg-[#2979FF]/10 rounded-full blur-3xl"
@@ -26,13 +26,13 @@ const PlantOfTheWeek = () => {
           viewport={{ once: true }}
           className="md:w-1/2 text-center md:text-left"
         >
-          <h2 className="text-4xl font-bold text-[#2979FF] mb-4 flex items-center justify-center md:justify-start gap-2">
-            🌿 Plant of the Week
+          <h2 className="text-4xl font-bold text-[#2979FF] mb-4 flex items-center justify-center md:justify-start gap-2 font-main">
+            Plant of the Week
           </h2>
           <h3 className="text-3xl font-semibold text-[#263238] mb-3">
             Monstera Deliciosa
           </h3>
-          <p className="text-gray-600 mb-6 leading-relaxed">
+          <p className="text-gray-600 mb-6 leading-relaxed font-sec">
             Known as the “Swiss Cheese Plant,” Monstera Deliciosa is loved for
             its large glossy leaves and unique natural holes. It thrives in
             indirect sunlight and adds a bold tropical vibe to any room.
