@@ -3,6 +3,7 @@ import TopRatedPlants from "./components/TopRatedPlants";
 import PlantCareTips from "./components/PlantCareTips";
 import GreenExperts from "./components/GreenExperts";
 import EcoDecorIdeas from "./components/EcoDecorIdeas";
+import PlantOfTheWeek from "./components/PlantOfTheWeek";
 
 const Home = () => {
   return (
@@ -12,6 +13,7 @@ const Home = () => {
       <PlantCareTips />
       <GreenExperts />
       <EcoDecorIdeas />
+      <PlantOfTheWeek />
     </div>
   );
 };
