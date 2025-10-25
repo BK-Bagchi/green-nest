@@ -36,7 +36,7 @@ const EcoDecorIdeas = () => {
         Eco Decor Ideas
       </h2>
 
-      <div className="flex justify-center gap-6 pb-4">
+      <div className="flex flex-col lg:flex-row items-center justify-center gap-6 pb-4">
         {ecoDecorData.map((item, idx) => (
           <motion.div
             key={idx}
