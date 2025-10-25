@@ -2,12 +2,12 @@ import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCUROVxXds9xXraSQrRSCViTCAmXxuR9cM",
-  authDomain: "green-nest-bk.firebaseapp.com",
-  projectId: "green-nest-bk",
-  storageBucket: "green-nest-bk.firebasestorage.app",
-  messagingSenderId: "1030814870727",
-  appId: "1:1030814870727:web:fcba10a6f238dc826d62e2",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
 const app = initializeApp(firebaseConfig);

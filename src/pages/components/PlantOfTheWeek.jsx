@@ -5,7 +5,6 @@ import { Star, Leaf } from "lucide-react";
 const PlantOfTheWeek = () => {
   return (
     <section className="relative bg-linear-to-br from-[#E3F2FD] via-white to-[#F3E5F5] py-20 overflow-hidden font-sub">
-      {/* Floating background shapes */}
       <motion.div
         className="absolute top-10 left-10 w-32 h-32 bg-[#2979FF]/10 rounded-full blur-3xl"
         animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.7, 0.4] }}
@@ -18,7 +17,6 @@ const PlantOfTheWeek = () => {
       />
 
       <div className="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12 relative z-10">
-        {/* Left Content */}
         <motion.div
           initial={{ x: -50, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
@@ -49,8 +47,6 @@ const PlantOfTheWeek = () => {
             Learn More
           </motion.button>
         </motion.div>
-
-        {/* Right Image */}
         <motion.div
           initial={{ x: 50, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
@@ -76,8 +72,6 @@ const PlantOfTheWeek = () => {
           </motion.div>
         </motion.div>
       </div>
-
-      {/* Floating leaf */}
       <motion.div
         className="absolute bottom-6 left-1/2 transform -translate-x-1/2 opacity-20"
         animate={{

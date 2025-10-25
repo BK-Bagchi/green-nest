@@ -30,7 +30,6 @@ const Plants = () => {
   return (
     <div className="container w-full mx-auto px-6 py-16 bg-linear-to-br font-sub">
       <div className="grid md:grid-cols-2 gap-12">
-        {/* Plant Info */}
         <div className="bg-white shadow-lg rounded-2xl overflow-hidden">
           <img
             src={plant.image}
@@ -55,8 +54,6 @@ const Plants = () => {
             </p>
           </div>
         </div>
-
-        {/* Book Consultation Form */}
         <div className="bg-white shadow-lg rounded-2xl p-8">
           <h3 className="text-2xl font-semibold mb-6 text-[#2979FF] font-main">
             Book a Consultation
@@ -81,7 +78,6 @@ const Plants = () => {
                 </p>
               )}
             </div>
-
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Email
@@ -98,7 +94,6 @@ const Plants = () => {
                 </p>
               )}
             </div>
-
             <button
               type="submit"
               disabled={isSubmitting}

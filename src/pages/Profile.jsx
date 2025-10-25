@@ -40,16 +40,12 @@ const Profile = () => {
       <h2 className="text-3xl font-bold mb-8 text-green-700 text-center font-main">
         My Profile
       </h2>
-
       <div className="max-w-2xl mx-auto bg-white shadow-lg rounded-2xl p-8 flex flex-col items-center">
-        {/* User Photo */}
         <img
           src={user?.photoURL || "https://i.pravatar.cc/50"}
           alt="Profile"
           className="w-32 h-32 rounded-full object-cover border-4 border-[#2979FF]"
         />
-
-        {/* User Info */}
         <div className="mt-6 text-center space-y-2">
           <h3 className="text-xl font-semibold text-gray-800">
             {user?.displayName || "Anonymous User"}
@@ -58,8 +54,6 @@ const Profile = () => {
             {user?.email || "Anonymous Email"}
           </p>
         </div>
-
-        {/* Update Button */}
         <button
           onClick={() => setIsModalOpen(true)}
           className="mt-8 bg-[#2979FF] text-white py-2.5 px-6 rounded-lg font-semibold flex items-center gap-2 hover:bg-[#1c5ed6] transition-all"
@@ -67,8 +61,6 @@ const Profile = () => {
           <Edit2 size={18} /> Update Profile
         </button>
       </div>
-
-      {/* Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50">
           <div className="bg-white w-full max-w-md rounded-2xl shadow-lg p-6 relative">
@@ -78,11 +70,9 @@ const Profile = () => {
             >
               <X size={22} />
             </button>
-
             <h3 className="text-2xl font-semibold text-[#2979FF] mb-6 text-center font-main">
               Edit Profile
             </h3>
-
             <form
               onSubmit={handleSubmit(onSubmit)}
               className="space-y-5 font-sec"
@@ -102,7 +92,6 @@ const Profile = () => {
                   </p>
                 )}
               </div>
-
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Photo URL
@@ -118,7 +107,6 @@ const Profile = () => {
                   </p>
                 )}
               </div>
-
               <button
                 disabled={isSubmitting}
                 className="w-full bg-[#2979FF] text-white py-2.5 rounded-lg font-semibold hover:bg-[#1c5ed6] transition-all flex justify-center items-center gap-2"

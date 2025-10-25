@@ -39,7 +39,6 @@ const Hero = () => {
   return (
     <section className="relative bg-linear-to-br from-[#2979FF] to-[#8E24AA] text-white overflow-hidden font-sub">
       <div className="container mx-auto px-6 py-24 flex flex-col md:flex-row items-center justify-between min-h-[70vh]">
-        {/* Carousel Content */}
         <AnimatePresence mode="wait">
           <motion.div
             key={index}
@@ -49,7 +48,6 @@ const Hero = () => {
             transition={{ duration: 0.8 }}
             className="flex flex-col md:flex-row items-center w-full gap-10"
           >
-            {/* Left: Text Section */}
             <div className="md:w-1/2 text-center md:text-left space-y-6">
               <h1 className="text-4xl md:text-6xl font-extrabold leading-tight drop-shadow-lg font-main">
                 {slides[index].title}
@@ -71,8 +69,6 @@ const Hero = () => {
                 {slides[index].btn}
               </motion.button>
             </div>
-
-            {/* Right: Image Section */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -89,8 +85,6 @@ const Hero = () => {
           </motion.div>
         </AnimatePresence>
       </div>
-
-      {/* Navigation Buttons */}
       <div className="absolute inset-x-0 bottom-16 flex justify-around gap-6">
         <button
           onClick={prevSlide}
@@ -105,8 +99,6 @@ const Hero = () => {
           ›
         </button>
       </div>
-
-      {/* Dots Indicator */}
       <div className="absolute bottom-6 w-full flex justify-center gap-2">
         {slides.map((_, i) => (
           <div

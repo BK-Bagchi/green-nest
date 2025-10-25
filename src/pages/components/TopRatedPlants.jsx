@@ -29,7 +29,6 @@ const TopRatedPlants = () => {
 
   return (
     <section className="container flex flex-col mx-auto px-6 py-20 overflow-hidden font-sub">
-      {/* Section Title */}
       <motion.h2
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -39,8 +38,6 @@ const TopRatedPlants = () => {
       >
         Top Rated Indoor Plants
       </motion.h2>
-
-      {/* Plant Cards */}
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
         {plants.map((plant, i) => (
           <motion.div
@@ -95,8 +92,6 @@ const TopRatedPlants = () => {
           </motion.div>
         ))}
       </div>
-
-      {/* View All Button */}
       <motion.button
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
