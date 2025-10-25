@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useAuth } from "../hooks/useAuth";
 import { updateSchema } from "../validation/authentication";
 import { userUpdateProfile } from "../hooks/useFirebaseAuth";
+import { toast } from "react-toastify";
 
 const Profile = () => {
   const { user, setUser } = useAuth();
@@ -25,10 +26,12 @@ const Profile = () => {
         photoURL,
       });
 
+      toast.success("Profile updated successfully!");
       setIsModalOpen(false);
       reset();
     } catch (error) {
       console.error("Registration failed:", error);
+      toast.error("Registration failed:", error);
     }
   };
 

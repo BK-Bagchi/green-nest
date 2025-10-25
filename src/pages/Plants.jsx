@@ -3,6 +3,7 @@ import { Star } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { bookingSchema } from "../validation/authentication";
+import { toast } from "react-toastify";
 
 const Plants = () => {
   const plantId = Number(localStorage.getItem("plantId")) || 13;
@@ -22,7 +23,7 @@ const Plants = () => {
 
   const onSubmit = (data) => {
     console.log(data);
-    alert("Booking successful!");
+    toast.success("Booking successful!");
     reset();
   };
 

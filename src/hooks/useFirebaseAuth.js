@@ -26,7 +26,7 @@ export const registerWithEmail = async ({
     return userCredential.user;
   } catch (error) {
     console.error("Register with email and password failed:", error);
-    alert(error);
+    return error;
   }
 };
 

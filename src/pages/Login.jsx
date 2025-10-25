@@ -6,10 +6,12 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema } from "../validation/authentication";
 import { forgotPassword, loginWithEmail } from "../hooks/useFirebaseAuth";
+import { toast } from "react-toastify";
 
 const Login = () => {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [loginError, setLoginError] = useState({ status: false, message: "" });
 
   //prettier-ignore
   const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm({
@@ -21,12 +23,12 @@ const Login = () => {
       const res = await loginWithEmail(data.email, data.password);
       const { displayName, email, photoURL } = res.user;
       console.log(displayName, email, photoURL);
-      alert("Login successful!");
+      toast.success("Login successful!");
       navigate("/");
       reset();
     } catch (error) {
       console.error("Login failed:", error);
-      alert(error);
+      setLoginError({ status: true, message: error.message });
     }
   };
 
@@ -34,9 +36,10 @@ const Login = () => {
     try {
       const email = prompt("Enter your email address:");
       await forgotPassword(email);
-      alert("Password reset email sent successfully");
+      toast.success(`Password reset email sent successfully to ${email}`);
     } catch (error) {
       console.error("Error sending password reset email:", error);
+      toast.error("Error sending password reset email:", error);
     }
   };
 
@@ -45,10 +48,11 @@ const Login = () => {
       const res = await loginWithGoogle();
       const { displayName, email, photoURL } = res;
       console.log(displayName, email, photoURL);
-      alert("Google login successful!");
+      toast.success("Google Login successful!");
       navigate("/");
     } catch (error) {
       console.error("Google login failed:", error);
+      toast.error("Google login failed:", error);
     }
   };
 
@@ -107,6 +111,9 @@ const Login = () => {
               <p className="text-red-500 text-sm mt-1">
                 {errors.password.message}
               </p>
+            )}
+            {loginError.status && (
+              <p className="text-red-500 text-sm mt-1">{loginError.message}</p>
             )}
           </div>
           <div className="text-right">

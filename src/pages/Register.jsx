@@ -7,11 +7,16 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerSchema } from "../validation/authentication";
 import { registerWithEmail } from "../hooks/useFirebaseAuth";
+import { toast } from "react-toastify";
 
 const Register = () => {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  const [registerError, setRegisterError] = useState({
+    status: false,
+    message: "",
+  });
 
   //prettier-ignore
   const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm({
@@ -27,13 +32,17 @@ const Register = () => {
         photoUrl,
       });
 
+      if (res.code && res.message)
+        return setRegisterError({ status: true, message: res.message });
+
       if (res) {
-        alert("Registration successful!");
+        toast.success("Registration successful!");
         navigate("/");
       }
       reset();
     } catch (error) {
-      console.error("Registration failed:", error.response);
+      console.error("Registration failed:", error);
+      toast.error("Registration failed:", error);
     }
   };
 
@@ -42,10 +51,11 @@ const Register = () => {
       const res = await loginWithGoogle();
       const { displayName, email, photoURL } = res;
       console.log(displayName, email, photoURL);
-      alert("Google login successful!");
+      toast.success("Google login successful!");
       navigate("/");
     } catch (error) {
       console.error("Google login failed:", error);
+      toast.error("Google login failed:", error);
     }
   };
 
@@ -169,6 +179,11 @@ const Register = () => {
             {errors.confirmPassword && (
               <p className="text-red-500 text-sm mt-1">
                 {errors.confirmPassword.message}
+              </p>
+            )}
+            {registerError.status && (
+              <p className="text-red-500 text-sm mt-1">
+                {registerError.message}
               </p>
             )}
           </div>
